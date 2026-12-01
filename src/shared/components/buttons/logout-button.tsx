@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
+import { Button } from "@/shared/components/ui/button";
+import { authClient } from "@/shared/lib/auth-client";
 
 export function LogoutButton() {
   const router = useRouter();

@@ -1,4 +1,4 @@
-import { requireGuest } from "@/lib/auth-guard";
+import { requireGuest } from "@/shared/lib/auth-guard";
 
 export default async function HomePage() {
   await requireGuest();
