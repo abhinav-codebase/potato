@@ -6,6 +6,7 @@ export default async function HomePage() {
   return (
     <main>
       <h1>Welcome to my application</h1>
+      <p>testing changes</p>
     </main>
   );
 }
