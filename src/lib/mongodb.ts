@@ -1,4 +1,3 @@
-
 import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
@@ -12,8 +11,7 @@ const globalForMongo = globalThis as typeof globalThis & {
 };
 
 const clientPromise =
-  globalForMongo.mongoClientPromise ??
-  new MongoClient(uri).connect();
+  globalForMongo.mongoClientPromise ?? new MongoClient(uri).connect();
 
 if (process.env.NODE_ENV !== "production") {
   globalForMongo.mongoClientPromise = clientPromise;

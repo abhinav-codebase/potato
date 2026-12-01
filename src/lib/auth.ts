@@ -1,5 +1,5 @@
-import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { betterAuth } from "better-auth";
 
 import clientPromise from "@/lib/mongodb";
 

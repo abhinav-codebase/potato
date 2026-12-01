@@ -1,11 +1,11 @@
-import { requireAuth } from "@/lib/auth-guard";
 import { LogoutButton } from "@/components/logout-button";
+import { requireAuth } from "@/lib/auth-guard";
 
 export default async function DashboardPage() {
   const session = await requireAuth();
 
   return (
-    <main className="p-8 space-y-4">
+    <main className="space-y-4 p-8">
       <h1>Dashboard</h1>
 
       <p>Welcome, {session.user.name}!</p>
