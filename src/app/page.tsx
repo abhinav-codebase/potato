@@ -1,0 +1,11 @@
+import { requireGuest } from "@/lib/auth-guard";
+
+export default async function HomePage() {
+  await requireGuest();
+
+  return (
+    <main>
+      <h1>Welcome to my application</h1>
+    </main>
+  );
+}
