@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { authClient } from "@/features/auth/lib/auth-client";
 import { Button } from "@/shared/components/ui/button";
 import {
   Card,
@@ -13,7 +14,6 @@ import {
 } from "@/shared/components/ui/card";
 import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
-import { authClient } from "@/shared/lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();

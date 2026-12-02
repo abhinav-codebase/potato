@@ -1,5 +1,4 @@
-import { LogoutButton } from "@/shared/components/buttons/logout-button";
-import { requireAuth } from "@/shared/lib/auth-guard";
+import { requireAuth } from "@/features/auth/lib/auth-guard";
 
 export default async function DashboardPage() {
   const session = await requireAuth();
@@ -10,8 +9,6 @@ export default async function DashboardPage() {
 
       <p>Welcome, {session.user.name}!</p>
       <p>{session.user.email}</p>
-
-      <LogoutButton />
     </main>
   );
 }
