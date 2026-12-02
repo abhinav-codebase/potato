@@ -78,6 +78,7 @@ export default function SignupPage() {
                 type="email"
                 placeholder="john@example.com"
                 value={email}
+                autoComplete="email"
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
@@ -88,8 +89,9 @@ export default function SignupPage() {
               <Input
                 id="password"
                 type="password"
-                placeholder="Minimum 8 characters"
+                placeholder="Minimum 6 characters"
                 value={password}
+                autoComplete="current-password"
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={6}
                 required
