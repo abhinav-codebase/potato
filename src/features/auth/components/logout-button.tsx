@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { authClient } from "@/features/auth/lib/auth-client";
 import { Button } from "@/shared/components/ui/button";
-import { authClient } from "@/shared/lib/auth-client";
 
 export function LogoutButton() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export function LogoutButton() {
     }
 
     toast.success("Logged out successfully");
-    router.replace("/signin");
+    router.replace("/");
     router.refresh();
   };
 
