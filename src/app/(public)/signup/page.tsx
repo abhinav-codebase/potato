@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { authClient } from "@/features/auth/lib/auth-client";
+import {
+  type SignUpFormValues,
+  signUpSchema,
+} from "@/features/auth/lib/auth.schema";
 import { Button } from "@/shared/components/ui/button";
 import {
   Card,
@@ -18,16 +24,20 @@ import { Label } from "@/shared/components/ui/label";
 export default function SignupPage() {
   const router = useRouter();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignUpFormValues>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+  });
 
-  const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    setIsLoading(true);
-
+  const handleSignup = async ({ name, email, password }: SignUpFormValues) => {
     try {
       const { error } = await authClient.signUp.email({
         name,
@@ -45,8 +55,6 @@ export default function SignupPage() {
       router.refresh();
     } catch {
       toast.error("Something went wrong. Please try again.");
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -59,16 +67,20 @@ export default function SignupPage() {
         </CardHeader>
 
         <CardContent>
-          <form onSubmit={handleSignup} className="space-y-4">
+          <form onSubmit={handleSubmit(handleSignup)} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Full name</Label>
               <Input
                 id="name"
                 placeholder="John Doe"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
+                autoComplete="name"
+                {...register("name")}
               />
+              {errors.name && (
+                <p className="text-destructive text-sm">
+                  {errors.name.message}
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -77,11 +89,14 @@ export default function SignupPage() {
                 id="email"
                 type="email"
                 placeholder="john@example.com"
-                value={email}
                 autoComplete="email"
-                onChange={(e) => setEmail(e.target.value)}
-                required
+                {...register("email")}
               />
+              {errors.email && (
+                <p className="text-destructive text-sm">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -89,19 +104,30 @@ export default function SignupPage() {
               <Input
                 id="password"
                 type="password"
-                placeholder="Minimum 6 characters"
-                value={password}
-                autoComplete="current-password"
-                onChange={(e) => setPassword(e.target.value)}
-                minLength={6}
-                required
+                placeholder="Minimum 8 characters"
+                autoComplete="new-password"
+                {...register("password")}
               />
+              {errors.password && (
+                <p className="text-destructive text-sm">
+                  {errors.password.message}
+                </p>
+              )}
             </div>
 
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? "Creating account..." : "Create account"}
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
+              {isSubmitting ? "Creating account..." : "Create account"}
             </Button>
           </form>
+          <p className="text-muted-foreground mt-4 text-center text-sm">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/signup"
+              className="text-foreground font-medium underline-offset-4 hover:underline"
+            >
+              Sign up
+            </Link>
+          </p>
         </CardContent>
       </Card>
     </main>
