@@ -4,7 +4,7 @@ import { Label } from "@/shared/components/ui/label";
 import useSignIn from "../hooks/useSignIn";
 
 const SignInForm = () => {
-  const { handleLogin, register, router, errors, handleSubmit, isSubmitting } =
+  const { handleLogin, register, errors, handleSubmit, isSubmitting } =
     useSignIn();
   return (
     <form onSubmit={handleSubmit(handleLogin)} className="space-y-4">
