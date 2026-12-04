@@ -11,7 +11,7 @@ export default async function PrivateLayout({
   return (
     <>
       <DashboardNavbar />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 px-10">{children}</main>
     </>
   );
 }
