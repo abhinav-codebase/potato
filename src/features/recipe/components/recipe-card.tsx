@@ -1,11 +1,27 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { authClient } from "@/features/auth/lib/auth-client";
+
 interface RecipeCardProps {
   title: string;
   time: number;
 }
 
 const RecipeCard = ({ title, time }: RecipeCardProps) => {
+  const router = useRouter();
+  const { data: session } = authClient.useSession();
+
+  const handleOnClick = () => {
+    if (session?.user) {
+      router.push("/my-recipe/123");
+    } else {
+      router.push("/recipe/123");
+    }
+  };
+
   return (
-    <div className="w-full min-w-0">
+    <div onClick={handleOnClick} className="w-full min-w-0 cursor-pointer">
       <div className="aspect-3/2 w-full rounded-xl bg-neutral-100"></div>
 
       <div className="mt-2 flex items-start justify-between gap-2 px-1">
